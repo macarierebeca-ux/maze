@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Romanian Maze</title>
+<style>
+  body { font-family: Arial; text-align:center; background:#111; color:white;}
+  .grid { display:grid; grid-template-columns:repeat(5,60px); gap:5px; justify-content:center; margin-top:20px;}
+  .cell { width:60px; height:60px; background:#333; display:flex; align-items:center; justify-content:center; font-size:24px;}
+  .player { background:lime; }
+  .exit { background:gold; }
+</style>
+</head>
+<body>
+
+<h2>🧟 Romanian Maze Survival</h2>
+<p>Răspunde corect ca să te miști!</p>
+<p>Ajungi la ieșire = WIN 🏆</p>
+
+<div class="grid" id="maze"></div>
+
+<script>
+let pos = 0;
+let exit = 24;
+
+let questions = [
+
+["Cum spui 'bedroom'?", "dormitor"],
+["Cum spui 'kitchen'?", "bucatarie"],
+["Cum spui 'bathroom'?", "baie"],
+["Cum spui 'living room'?", "sufragerie"],
+["Cum spui 'hallway'?", "hol"],
+
+["Eu ___ elev. (sunt/este)", "sunt"],
+["Tu ___ acasă. (ești/este)", "esti"],
+["El ___ în cameră. (este/sunt)", "este"],
+["Noi ___ aici. (suntem/este)", "suntem"],
+
+["Eu ___ un pat. (am/ai)", "am"],
+["Tu ___ o lampă. (ai/am)", "ai"],
+["El ___ un birou. (are/am)", "are"],
+["Noi ___ o casă. (avem/are)", "avem"],
+
+["Completează: În dormitorul meu eu ___ un pat.", "am"],
+["Completează: În dormitorul meu eu ___ o lampă.", "am"],
+["Completează: În dormitorul meu eu ___ un birou.", "am"],
+
+["Cum spui 'chair'?", "scaun"],
+["Cum spui 'carpet'?", "covor"],
+["Cum spui 'desk'?", "birou"],
+["Cum spui 'window'?", "geam"],
+["Cum spui 'closet'?", "dulap"],
+["Cum spui 'bookshelf'?", "biblioteca"],
+["Cum spui 'painting'?", "tablou"],
+
+["Pronume pentru 'I'?", "eu"],
+["Pronume pentru 'you' singular?", "tu"],
+["Pronume pentru 'he'?", "el"],
+["Pronume pentru 'she'?", "ea"],
+
+["Cum spui politicos 'you'?", "dumneavoastra"],
+["Spune verbul 'a fi' pentru eu:", "sunt"],
+["Spune verbul 'a avea' pentru eu:", "am"]
+
+];
+
+function draw(){
+ let maze="";
+ for(let i=0;i<25;i++){
+   let cls="cell";
+   if(i==pos) cls+=" player";
+   if(i==exit) cls+=" exit";
+   maze+=`<div class="${cls}"></div>`;
+ }
+ document.getElementById("maze").innerHTML=maze;
+}
+
+document.addEventListener("keydown", function(e){
+
+ let q = questions[Math.floor(Math.random()*questions.length)];
+ let ans = prompt(q[0]);
+
+ if(ans==null) return;
+
+ if(ans.toLowerCase().trim()==q[1]){
+   if(e.key=="ArrowRight") pos++;
+   if(e.key=="ArrowLeft") pos--;
+   if(e.key=="ArrowDown") pos+=5;
+   if(e.key=="ArrowUp") pos-=5;
+
+   if(pos<0) pos=0;
+   if(pos>24) pos=24;
+
+   if(pos==exit){
+     alert("🏆 AI SCĂPAT DIN LABIRINT! SUPER!");
+     pos=0;
+   }
+
+ } else {
+   alert("🧟 Zombie te-a lovit! Corect era: "+q[1]);
+ }
+
+ draw();
+});
+
+draw();
+</script>
+
+</body>
+</html>
